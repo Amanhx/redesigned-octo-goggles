@@ -1,0 +1,54 @@
+<div id="gate">
+    <h1>Aman's Forbidden Lust 😈</h1>
+    <h2>पहले YouTube पर Subscribe करो... फिर Private Secrets खोलो 💋</h2>
+    <a href="https://www.youtube.com/@cielostatment?sub_confirmation=1" target="_blank">
+      <button class="btn">Subscribe on YouTube 🔥</button>
+    </a>
+    <button class="btn" id="continue">Subscribed? Unlock Private Channels</button>
+  </div>
+
+  <div id="main" style="display:none;">
+    <h1>Aman's Forbidden Lust 😈💦</h1>
+    <div id="gallery" class="gallery"></div>
+  </div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+
+    // तेरे channels के real links और titles (customize कर ले)
+    const channels = [
+      { title: "Secret Tease Zone", link: "https://t.me/+9oIxlOeKeSgyOWU8", thumb: "https://example.com/sexy-tease1.jpg" },
+      { title: "Midnight Desires", link: "https://t.me/+9RhmHe9iRwE1MmFk", thumb: "https://example.com/sexy-tease2.jpg" },
+      { title: "Erotic Vault", link: "https://t.me/+6aRUflYGBRo0MmU8", thumb: "https://example.com/sexy-tease3.jpg" }
+    ];
+
+    document.getElementById('continue').onclick = () => {
+      document.getElementById('gate').style.display = 'none';
+      document.getElementById('main').style.display = 'block';
+      loadGallery();
+    };
+
+    function loadGallery() {
+      const gallery = document.getElementById('gallery');
+      channels.forEach(ch => {
+        const card = document.createElement('div');
+        card.className = 'item';
+        card.innerHTML = 
+          <img src="\( {ch.thumb}" alt=" \){ch.title}" loading="lazy">
+          <div class="join-icon">💋</div>
+          <div class="overlay"><p>${ch.title}</p></div>
+        ;
+        card.onclick = () => {
+          tg.openTelegramLink(ch.link);
+          tg.showAlert("Private channel खुल रहा है... Enjoy the forbidden heat 🔥💦");
+        };
+        gallery.appendChild(card);
+      });
+      document.getElementById('loading').style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>
